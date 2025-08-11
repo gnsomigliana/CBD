@@ -1,0 +1,196 @@
+RESUMEN BASICO DE PASCAL
+
+1. Estructura básica de un programa en Pascal
+
+program NombreDelPrograma;
+
+uses
+  crt; // Módulos adicionales (opcional)
+
+type
+  tipos de datos;
+
+procedure();
+begin
+  codigo
+end;
+
+function(): tipoDato;
+begin
+  codigo
+end;
+
+var
+  // Declaración de variables
+
+begin
+  // Código principal
+end.
+
+-------
+
+2. Tipos de datos básicos
+
+Enteros: integer
+
+Reales: real
+
+Caracteres: char
+
+Cadenas: string
+
+Booleanos: boolean
+
+--------
+
+3. Declaración de variables
+
+var
+  nombre: tipo;
+  edad: integer;
+  precio: real;
+  letra: char;
+  mensaje: string;
+  esValido: boolean;
+
+------
+
+4. Operadores
+
+Aritméticos: +, -, *, /, div, mod
+
+Relacionales: =, <>, <, >, <=, >=
+
+Lógicos: and, or, not
+
+-------
+
+5. Estructuras de control
+
+Condicionales
+
+if condición then
+  // Código
+else
+  // Código
+
+Ciclos
+
+// For
+for i := 1 to 10 do
+  // Código
+
+// While
+while condición do
+  // Código
+
+// Repeat-Until
+repeat
+  // Código
+until condición;
+
+---------
+
+6. Procedimientos y funciones
+
+Procedimiento
+
+procedure NombreProcedimiento(parametros);
+begin
+  // Código
+end;
+
+Función
+
+function NombreFuncion(parametros): tipoRetorno;
+begin
+  // Código
+  NombreFuncion := valorRetorno;
+end;
+
+---------
+
+7. Arreglos y registros
+
+Arreglos
+
+var
+  numeros: array[1..10] of integer;
+
+Registros
+
+type
+  TPersona = record
+    nombre: string;
+    edad: integer;
+  end;
+var
+  persona: TPersona;
+
+----------------
+
+8. Manejo de archivos
+
+Abrir archivo
+
+var
+  archivo: text; // Archivo de texto
+begin
+  assign(archivo, 'archivo.txt');
+  reset(archivo); // Abrir para lectura
+  rewrite(archivo); // Abrir para escritura (sobrescribe)
+  append(archivo); // Abrir para añadir al final
+end;
+
+Leer y escribir
+
+// Leer
+readln(archivo, variable);
+
+// Escribir
+writeln(archivo, 'Texto');
+
+Cerrar archivo
+
+close(archivo);
+
+--------------
+
+9. Ejemplo completo
+
+program Ejemplo;
+uses
+  crt;
+var
+  nombre: string;
+  edad: integer;
+  archivo: text;
+begin
+  write('Ingrese su nombre: ');
+  readln(nombre);
+  write('Ingrese su edad: ');
+  readln(edad);
+
+  assign(archivo, 'datos.txt');
+  rewrite(archivo);
+  writeln(archivo, 'Nombre: ', nombre);
+  writeln(archivo, 'Edad: ', edad);
+  close(archivo);
+
+  writeln('Datos guardados en "datos.txt"');
+end.
+
+Observaciones:
+Pascal no es case sensitive en cuanto a identificadores y palabras reservadas, lo que te da flexibilidad al escribir código. Sin embargo, debes tener cuidado con las cadenas de texto y los nombres de archivos en sistemas operativos que sí distinguen entre mayúsculas y minúsculas
+
+
+
+POSICIONARME AL FINAL DEL ARCHIVO 
+
+Seek(archivo, FileSize(archivo)): Mueve el puntero al final del archivo para agregar nuevos datos.
+
+Seek(archivo, FileSize(archivo) - 1): Mueve el puntero al último elemento para leerlo
+
+EN ARCHIVOS DE TEXTO
+
+Append(archivo)
